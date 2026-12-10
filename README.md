@@ -10,6 +10,7 @@ Execution Workflow: First, run the training process. Next, perform the INT8 quan
 
 
 ////////////////////////////////////////////////////////
+
 Descripción de archivos y flujo de ejecución
 1. mpcnn.py: Entrena y evalúa el modelo MPCNN para la clasificación Fire/No-Fire. Incluye aumento de datos, comparación de configuraciones Grid, métricas de rendimiento y conversión a TensorFlow Lite.
 
