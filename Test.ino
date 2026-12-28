@@ -63,11 +63,11 @@ static size_t scratch_bytes() {
 }
 
 static size_t model_bytes() {
-    return sizeof(MPCNN_W_CONV1) + sizeof(MPCNN_B_CONV1) + sizeof(MPCNN_MULT_CONV1)
-         + sizeof(MPCNN_W_CONV2) + sizeof(MPCNN_B_CONV2) + sizeof(MPCNN_MULT_CONV2)
-         + sizeof(MPCNN_W_CONV3) + sizeof(MPCNN_B_CONV3) + sizeof(MPCNN_MULT_CONV3)
-         + sizeof(MPCNN_W_TILE_DENSE) + sizeof(MPCNN_B_TILE_DENSE) + sizeof(MPCNN_MULT_TILE_DENSE)
-         + sizeof(MPCNN_W_MLP_DENSE) + sizeof(MPCNN_B_MLP_DENSE) + sizeof(MPCNN_MULT_MLP_DENSE)
+    return sizeof(MPCNN_W_CONV1) + sizeof(MPCNN_B_CONV1) + sizeof(MPCNN_M_CONV1)
+         + sizeof(MPCNN_W_CONV2) + sizeof(MPCNN_B_CONV2) + sizeof(MPCNN_M_CONV2)
+         + sizeof(MPCNN_W_CONV3) + sizeof(MPCNN_B_CONV3) + sizeof(MPCNN_M_CONV3)
+         + sizeof(MPCNN_W_TILE_DENSE) + sizeof(MPCNN_B_TILE_DENSE) + sizeof(MPCNN_M_TILE_DENSE)
+         + sizeof(MPCNN_W_MLP_DENSE) + sizeof(MPCNN_B_MLP_DENSE) + sizeof(MPCNN_M_MLP_DENSE)
          + sizeof(MPCNN_W_OUTPUT) + sizeof(MPCNN_B_OUTPUT)
          + sizeof(MPCNN_GAP_MULTIPLIER) + sizeof(MPCNN_LOGIT_SCALE)
          + sizeof(MPCNN_SCALE_CONV1) + sizeof(MPCNN_SCALE_CONV2)
@@ -285,7 +285,7 @@ static void dense_relu_u8(
 static void process_tile(const uint8_t *patch, uint8_t *features_out) {
     conv1d_u8(
         patch, L1, 135, C1, 3,
-        MPCNN_W_CONV1, MPCNN_B_CONV1, MPCNN_MULT_CONV1,
+        MPCNN_W_CONV1, MPCNN_B_CONV1, MPCNN_M_CONV1,
         conv1_out
     );
 
@@ -293,7 +293,7 @@ static void process_tile(const uint8_t *patch, uint8_t *features_out) {
 
     conv1d_u8(
         pool1_out, L2, C1, C2, 5,
-        MPCNN_W_CONV2, MPCNN_B_CONV2, MPCNN_MULT_CONV2,
+        MPCNN_W_CONV2, MPCNN_B_CONV2, MPCNN_M_CONV2,
         conv2_out
     );
 
@@ -301,7 +301,7 @@ static void process_tile(const uint8_t *patch, uint8_t *features_out) {
 
     conv1d_u8(
         pool2_out, L3, C2, C3, 6,
-        MPCNN_W_CONV3, MPCNN_B_CONV3, MPCNN_MULT_CONV3,
+        MPCNN_W_CONV3, MPCNN_B_CONV3, MPCNN_M_CONV3,
         conv3_out
     );
 
@@ -315,7 +315,7 @@ static void process_tile(const uint8_t *patch, uint8_t *features_out) {
         gap_out, C3, C3,
         MPCNN_W_TILE_DENSE,
         MPCNN_B_TILE_DENSE,
-        MPCNN_MULT_TILE_DENSE,
+        MPCNN_M_TILE_DENSE,
         tile_features
     );
 
@@ -336,7 +336,7 @@ static bool MPCNN_predict_reference(float *probability) {
         all_features, FEATURES, HIDDEN,
         MPCNN_W_MLP_DENSE,
         MPCNN_B_MLP_DENSE,
-        MPCNN_MULT_MLP_DENSE,
+        MPCNN_M_MLP_DENSE,
         hidden_out
     );
 
